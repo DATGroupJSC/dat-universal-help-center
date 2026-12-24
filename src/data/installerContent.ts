@@ -110,11 +110,11 @@ export const installerSteps = [
   },
   {
     "id": "chot-lich",
-    "title": "Bước 2: Khảo sát và báo giá"
+    "title": "Bước 2: Khảo sát"
   },
   {
     "id": "khao-sat-bao-gia",
-    "title": "Bước 3: Thông tin hợp đồng"
+    "title": "Bước 3: Báo giá và Thông tin hợp đồng"
   },
   {
     "id": "hop-dong",
