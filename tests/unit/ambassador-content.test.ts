@@ -17,8 +17,8 @@ describe('Đại sứ xanh content navigation', () => {
   it('keeps the Installer workflow in the approved six-step order', () => {
     expect(installerSteps.map((step) => step.title)).toEqual([
       'Bước 1: Liên hệ và chốt lịch khảo sát',
-      'Bước 2: Khảo sát và báo giá',
-      'Bước 3: Thông tin hợp đồng',
+      'Bước 2: Khảo sát',
+      'Bước 3: Báo giá và Thông tin hợp đồng',
       'Bước 4: Thi công',
       'Bước 5: Bàn giao',
       'Bước 6: Nghiệm thu (Hoàn thành)',

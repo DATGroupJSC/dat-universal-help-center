@@ -1,9 +1,177 @@
 ---
-title: "Các trạng thái của Phiếu khảo sát"
-hide_table_of_contents: true
+title: "CÁC TRẠNG THÁI CỦA PHIẾU KHẢO SÁT"
 ---
 
-Coming soon
+<div className="source-document">
 
-DAT Universal đang cập nhật nội dung chính thức cho mục này.
+## 1. Tra cứu trạng thái
 
+Vào Vận hành → Tư vấn/Khảo sát → Yêu cầu khảo sát. Chọn trạng thái tại bộ lọc, sau đó mở mã khảo sát để xem chi tiết.
+
+## 2. Luồng xử lý chính
+
+Chờ phân công → Chờ tiếp nhận → Đã tiếp nhận → Đã liên hệ → Đã khảo sát → Chờ xác nhận báo giá → Đã ký hợp đồng → Đang thi công → Đã bàn giao → Đã nghiệm thu (Hoàn thành).
+
+Các trạng thái khác: Hủy, Đã đóng, Đã có nhu cầu mới. Điều kiện chuyển trạng thái cần xác minh nội bộ.
+
+## 3. Đối chiếu trạng thái và giao diện
+
+Trạng thái danh sách và bước đang mở trong chi tiết không nhất thiết trùng nhau. Các hình được che dữ liệu nhận dạng và giao dịch.
+
+### 3.1. Chờ phân công
+
+Chưa có dữ liệu tại thời điểm kiểm tra; chưa xác minh màn hình chi tiết.
+
+![Hình 1. Chờ phân công – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-01.png)
+
+*Hình 1. Chờ phân công – giao diện minh họa.*
+
+### 3.2. Chờ tiếp nhận
+
+Theo dõi yêu cầu được phân công và xác nhận tiếp nhận đúng SLA.
+
+![Hình 2. Chờ tiếp nhận – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-02.png)
+
+*Hình 2. Chờ tiếp nhận – giao diện minh họa.*
+
+![Hình 3. Chờ tiếp nhận – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-03.png)
+
+*Hình 3. Chờ tiếp nhận – giao diện minh họa.*
+
+### 3.3. Đã tiếp nhận
+
+Theo dõi và thống nhất ngày, giờ khảo sát với khách hàng.
+
+![Hình 4. Đã tiếp nhận – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-04.png)
+
+*Hình 4. Đã tiếp nhận – giao diện minh họa.*
+
+![Hình 5. Đã tiếp nhận – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-05.png)
+
+*Hình 5. Đã tiếp nhận – giao diện minh họa.*
+
+### 3.4. Đã liên hệ
+
+Kiểm tra lịch khảo sát đã ghi nhận; thực hiện khảo sát theo lịch.
+
+![Hình 6. Đã liên hệ – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-06.png)
+
+*Hình 6. Đã liên hệ – giao diện minh họa.*
+
+![Hình 7. Đã liên hệ – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-07.png)
+
+*Hình 7. Đã liên hệ – giao diện minh họa.*
+
+### 3.5. Đã khảo sát
+
+Theo dõi thông tin thiết bị, báo giá và hợp đồng.
+
+![Hình 8. Đã khảo sát – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-08.png)
+
+*Hình 8. Đã khảo sát – giao diện minh họa.*
+
+![Hình 9. Đã khảo sát – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-09.png)
+
+*Hình 9. Đã khảo sát – giao diện minh họa.*
+
+### 3.6. Chờ xác nhận báo giá
+
+Kiểm tra báo giá PDF, thiết bị và thông tin xác nhận hợp đồng.
+
+![Hình 10. Chờ xác nhận báo giá – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-10.png)
+
+*Hình 10. Chờ xác nhận báo giá – giao diện minh họa.*
+
+![Hình 11. Chờ xác nhận báo giá – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-11.png)
+
+*Hình 11. Chờ xác nhận báo giá – giao diện minh họa.*
+
+### 3.7. Đã ký hợp đồng
+
+Theo dõi thông tin hợp đồng và chuẩn bị kế hoạch thi công.
+
+![Hình 12. Đã ký hợp đồng – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-12.png)
+
+*Hình 12. Đã ký hợp đồng – giao diện minh họa.*
+
+![Hình 13. Đã ký hợp đồng – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-13.png)
+
+*Hình 13. Đã ký hợp đồng – giao diện minh họa.*
+
+### 3.8. Đang thi công
+
+Kiểm tra ngày bắt đầu, kết thúc và tiến độ. Giao diện thông báo hệ thống chuyển sang bàn giao khi đến ngày kết thúc.
+
+![Hình 14. Đang thi công – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-14.png)
+
+*Hình 14. Đang thi công – giao diện minh họa.*
+
+![Hình 15. Đang thi công – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-15.png)
+
+*Hình 15. Đang thi công – giao diện minh họa.*
+
+![Hình 16. Đang thi công – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-16.png)
+
+*Hình 16. Đang thi công – giao diện minh họa.*
+
+### 3.9. Đã bàn giao
+
+Danh sách lọc không có dữ liệu lúc kiểm tra. Hình chi tiết bàn giao lấy từ PKS đã nghiệm thu: checklist, thông tin hệ thống, ảnh và serial.
+
+![Hình 17. Đã bàn giao – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-17.png)
+
+*Hình 17. Đã bàn giao – giao diện minh họa.*
+
+![Hình 18. Đã bàn giao – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-18.png)
+
+*Hình 18. Đã bàn giao – giao diện minh họa.*
+
+![Hình 19. Đã bàn giao – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-19.png)
+
+*Hình 19. Đã bàn giao – giao diện minh họa.*
+
+### 3.10. Đã nghiệm thu (Hoàn thành)
+
+Khách hàng đã xác nhận nghiệm thu; giao diện hiển thị phí dịch vụ và voucher.
+
+![Hình 20. Đã nghiệm thu (Hoàn thành) – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-20.png)
+
+*Hình 20. Đã nghiệm thu (Hoàn thành) – giao diện minh họa.*
+
+### 3.11. Hủy
+
+Xem nhóm lý do, lý do, thời gian hủy và ghi chú.
+
+![Hình 21. Hủy – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-21.png)
+
+*Hình 21. Hủy – giao diện minh họa.*
+
+![Hình 22. Hủy – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-22.png)
+
+*Hình 22. Hủy – giao diện minh họa.*
+
+### 3.12. Đã đóng
+
+Mẫu chi tiết hiển thị thông báo đã hủy, ghi chú trùng thông tin. Chưa xác minh quy tắc đóng.
+
+![Hình 23. Đã đóng – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-23.png)
+
+*Hình 23. Đã đóng – giao diện minh họa.*
+
+![Hình 24. Đã đóng – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-24.png)
+
+*Hình 24. Đã đóng – giao diện minh họa.*
+
+### 3.13. Đã có nhu cầu mới
+
+Danh sách có trạng thái này; mẫu chi tiết được cung cấp vẫn hiển thị thông báo hủy. Chưa xác minh cơ chế tạo nhu cầu mới.
+
+![Hình 25. Đã có nhu cầu mới – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-25.png)
+
+*Hình 25. Đã có nhu cầu mới – giao diện minh họa.*
+
+![Hình 26. Đã có nhu cầu mới – giao diện minh họa.](/img/installer/training-update/trang-thai-phieu-khao-sat/hinh-26.png)
+
+*Hình 26. Đã có nhu cầu mới – giao diện minh họa.*
+
+</div>

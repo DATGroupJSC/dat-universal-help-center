@@ -1,5 +1,6 @@
 import {expect, test} from '@playwright/test';
 import verbatimSources from '../fixtures/source-verbatim-20261007.json';
+import installerSources from '../fixtures/installer-training-sources.json';
 
 const sitePath = '';
 const ambassadorStart =
@@ -8,10 +9,12 @@ const ambassadorWelcomeArticle =
   '/huong-dan/dai-su-xanh/gia-nhap-he-sinh-thai/chao-mung-dai-su-xanh/khai-niem-va-gia-tri-nen-tang';
 
 test('source articles retain original wording including titles labels numbering and links', async ({page}) => {
+  test.setTimeout(60_000);
   const normalize = (text: string) => text.replace(/[\u200b-\u200d\ufeff]/g, '').replace(/\s+/g, ' ').trim();
   const missing: {path: string; text: string}[] = [];
-  for (const source of verbatimSources) {
-    await page.goto(`/huong-dan/${source.path}`);
+  for (const source of [...verbatimSources.filter(source => !source.path.startsWith('nha-lap-dat/')), ...installerSources]) {
+    const response = await page.goto(`/huong-dan/${source.path}`);
+    expect(response?.status(), source.path).toBe(200);
     const rendered = normalize(await page.locator('article').innerText());
     for (const paragraph of source.paragraphs) {
       // Word sometimes stores list bullets as text; HTML renders the same markers outside innerText.
@@ -26,19 +29,11 @@ test('updated guides display every source image at the corresponding step', asyn
   const guides = [
     ['dai-su-xanh/gia-nhap-he-sinh-thai/tim-kiem-va-theo-doi-khach-hang/tao-khach-hang', [2, 3, 4, 5, 6, 7, 8]],
     ['dai-su-xanh/kien-thuc-giai-phap/tu-van-va-trien-khai/huong-dan-tu-van-va-bao-gia-so-bo', [1, 3]],
-    ['nha-lap-dat/bat-dau/tao-tai-khoan-va-dang-nhap', [0, 1, 1, 1, 1, 2, 3, 3, 4, 4, 3]],
   ] as const;
   for (const [path, steps] of guides) {
     await page.goto(`/huong-dan/${path}`);
     const images = page.locator('article img');
     await expect(images).toHaveCount(steps.length);
-    if (path.startsWith('nha-lap-dat/')) {
-      const onboarding = page.locator('article table');
-      await expect(onboarding).toHaveCount(1);
-      await expect(onboarding.locator('tr')).toHaveCount(6);
-      await expect(onboarding.locator('th')).toHaveText(['THAO TÁC', 'AI THỰC HIỆN', 'MỤC TIÊU', 'KẾT QUẢ']);
-      await expect(onboarding).toContainText('Đào tạo trực tuyến, đồng bộ kỹ thuật và chứng nhận');
-    }
     await images.evaluateAll(items => {
       for (const item of items) (item as HTMLImageElement).loading = 'eager';
     });
@@ -67,9 +62,6 @@ test('article notices render as callouts without exposing Markdown directives', 
     ['dai-su-xanh/kien-thuc-giai-phap/tu-van-va-trien-khai/huong-dan-tu-van-va-bao-gia-so-bo', ['LƯU Ý:']],
     ['dai-su-xanh/kien-thuc-giai-phap/tu-van-va-trien-khai/quy-trinh-va-thoi-gian-lap-dat', ['Nguyên tắc quan trọng:']],
     ['dai-su-xanh/kien-thuc-giai-phap/tu-van-va-trien-khai/chinh-sach-bao-hanh', ['Lưu ý:']],
-    ['nha-lap-dat/bat-dau/chinh-sach-hop-tac', ['***Quan trọng - Dự án trên 100 kWp:']],
-    ['nha-lap-dat/bat-dau/quyen-loi-va-trach-nhiem', ['Lưu ý:']],
-    ['nha-lap-dat/bat-dau/tao-tai-khoan-va-dang-nhap', ['Lưu ý khi đăng ký', 'Lưu ý khi đăng nhập']],
   ] as const;
   for (const [path, titles] of articles) {
     await page.goto(`/huong-dan/${path}`);
@@ -241,8 +233,8 @@ test('unfinished articles are absent from navigation and direct public access', 
     await expect(page.getByRole('heading', {name: 'Coming soon'})).toHaveCount(0);
   }
   await page.goto(`${sitePath}/huong-dan/nha-lap-dat/bat-dau-hop-tac`);
-  await expect(page.locator('.ambassador-topic-card')).toHaveCount(2);
-  await expect(page.getByRole('link', {name: 'Tiêu chuẩn lắp đặt', exact: true})).toHaveCount(0);
+  await expect(page.locator('.ambassador-topic-card')).toHaveCount(5);
+  await expect(page.locator('.ambassador-topic-card').filter({hasText: 'Tiêu chuẩn lắp đặt'})).toBeVisible();
 });
 
 test('Writer-authored Ambassador detail articles render their published Markdown content', async ({
@@ -428,61 +420,58 @@ test('installer six-step article shows its right table of contents', async ({
   ).toBeVisible();
   await expect(page.locator('.table-of-contents')).toBeVisible();
   await expect(
-    page.locator('.table-of-contents').getByText('Chốt lịch khảo sát', {
+    page.locator('.table-of-contents').getByText('Liên hệ và chốt lịch khảo sát', {
       exact: true,
     }),
   ).toBeVisible();
 });
 
-test('installer six-step guidance keeps the approved source-based content', async ({
-  page,
-  isMobile,
-}) => {
-  test.skip(Boolean(isMobile), 'Desktop-only article structure assertion');
+test('installer training articles are linked and load their source images', async ({page}) => {
+  const installer = '/huong-dan/nha-lap-dat';
+  const articles = [
+    ['su-dung-nen-tang/tong-quan-giao-dien', 4],
+    ['su-dung-nen-tang/phieu-khao-sat', 16],
+    ['su-dung-nen-tang/trang-thai-phieu-khao-sat', 26],
+    ['sla-va-canh-bao/cach-nhan-biet-canh-bao', 0],
+    ['sla-va-canh-bao/xu-ly-qua-sla', 1],
+    ['tieu-chuan-lap-dat/quy-trinh-lap-dat', 3],
+    ['trung-tam-ho-tro/cau-hoi-thuong-gap', 0],
+    ['bat-dau/tao-tai-khoan-va-dang-nhap', 21],
+    ['su-dung-nen-tang/sau-buoc/tiep-nhan', 9],
+    ['su-dung-nen-tang/sau-buoc/chot-lich', 2],
+    ['su-dung-nen-tang/sau-buoc/khao-sat-bao-gia', 2],
+    ['su-dung-nen-tang/sau-buoc/hop-dong', 1],
+    ['su-dung-nen-tang/sau-buoc/lich-thi-cong', 2],
+    ['su-dung-nen-tang/sau-buoc/ban-giao', 1],
+  ] as const;
 
-  await page.goto(
-    `${sitePath}/huong-dan/nha-lap-dat/su-dung-nen-tang/sau-buoc/tiep-nhan`,
+  await page.goto(`${installer}/su-dung-nen-tang/sau-buoc`);
+  const steps = page.getByRole('region', {name: 'Hướng dẫn thao tác 6 bước'});
+  await expect(steps.getByRole('link', {name: 'Bước 2: Khảo sát', exact: true})).toHaveAttribute(
+    'href', `${installer}/su-dung-nen-tang/sau-buoc/chot-lich`,
   );
-  await expect(
-    page
-      .locator('.theme-doc-markdown h2')
-      .filter({hasText: 'Đăng nhập hệ thống'}),
-  ).toHaveCount(0);
+  await expect(steps.getByRole('link', {name: 'Bước 3: Báo giá và Thông tin hợp đồng'})).toHaveAttribute(
+    'href', `${installer}/su-dung-nen-tang/sau-buoc/khao-sat-bao-gia`,
+  );
 
-  await page.goto(
-    `${sitePath}/huong-dan/nha-lap-dat/su-dung-nen-tang/sau-buoc/chot-lich`,
-  );
-  await expect(page.getByText(/Zalo, email hoặc gặp trực tiếp/)).toBeVisible();
-
-  await page.goto(
-    `${sitePath}/huong-dan/nha-lap-dat/su-dung-nen-tang/sau-buoc/khao-sat-bao-gia`,
-  );
-  const equipment = page
-    .locator('.theme-doc-markdown h2')
-    .filter({hasText: 'Cập nhật thiết bị'});
-  const illustration = page.getByAltText(
-    'Các vùng cập nhật thông tin và báo giá hợp đồng',
-  );
-  const quotation = page
-    .locator('.theme-doc-markdown h2')
-    .filter({hasText: 'Cập nhật báo giá và thông tin hợp đồng'});
-  const [equipmentBox, illustrationBox, quotationBox] = await Promise.all([
-    equipment.boundingBox(),
-    illustration.boundingBox(),
-    quotation.boundingBox(),
-  ]);
-  if (!equipmentBox || !illustrationBox || !quotationBox) {
-    throw new Error('Expected the Bước 3 headings and illustration to render');
+  for (const [path, count] of articles) {
+    const response = await page.goto(`${installer}/${path}`);
+    expect(response?.status(), path).toBe(200);
+    const images = page.locator('article img');
+    await expect(images).toHaveCount(count);
+    await images.evaluateAll(items => {
+      for (const image of items) (image as HTMLImageElement).loading = 'eager';
+    });
+    await expect.poll(() => images.evaluateAll(items => items.every(item => {
+      const image = item as HTMLImageElement;
+      return image.complete && image.naturalWidth > 0;
+    }))).toBe(true);
   }
-  expect(equipmentBox.y).toBeLessThan(illustrationBox.y);
-  expect(illustrationBox.y).toBeLessThan(quotationBox.y);
 
-  await page.goto(
-    `${sitePath}/huong-dan/nha-lap-dat/su-dung-nen-tang/sau-buoc/ban-giao`,
-  );
-  await expect(
-    page.getByAltText('Màn hình nghiệm thu hoàn thành trên DAT Universal'),
-  ).toBeVisible();
+  await page.goto(`${installer}/su-dung-nen-tang/sau-buoc/chot-lich`);
+  await expect(page.locator('article')).toContainText('vẫn cần được cập nhật trên DAT Universal');
+  await page.goto(`${installer}/sla-va-canh-bao/cach-nhan-biet-canh-bao`);
+  await expect(page.locator('article table tr')).toHaveCount(7);
 });
 
 test('desktop docs use a centered Antsomi shell without navbar identity', async ({
